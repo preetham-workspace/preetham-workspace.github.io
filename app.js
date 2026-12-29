@@ -12,7 +12,7 @@ const APP_DETAILS = {
     description:
       "A customizable time widget studio built for Android home screens. Pick a typeface, dial in scale, tracking, slant, and backdrop color or photo, then pin it directly in four sizes.",
     features: [
-      "36 bundled font styles with live typography controls (scale, tracking, slant)",
+      "60 bundled font styles with live typography controls (scale, letter spacing, slant)",
       "Four home-screen widget sizes (4×2, 2×2, 4×1, 2×1) with custom backdrop colors or blurred photos",
       "Auto day/night theme adaptation and one-tap contrast guard",
       "Live Open-Meteo weather (no API key required) and 3-city world clock layout",
@@ -138,7 +138,7 @@ searchInput.addEventListener("input", () => {
   }
   appsSection.hidden = shown === 0;
   emptyState.hidden = shown > 0;
-  countLabel.textContent = `${shown} Android app${shown === 1 ? "" : "s"}`;
+  countLabel.textContent = `${String(shown).padStart(2, "0")} app${shown === 1 ? "" : "s"}`;
 });
 
 // Native modal dialog for app details
@@ -191,13 +191,14 @@ document.addEventListener("click", (e) => {
   if (trigger) openDialog(trigger.dataset.open);
 });
 
-// Allow clicking the phone image directly to open inspection modal
-for (const card of appCards) {
-  const img = card.querySelector("img");
-  if (img) {
-    img.style.cursor = "pointer";
-    img.addEventListener("click", () => openDialog(card.dataset.id));
-  }
+// Allow clicking the preview well directly to inspect the app
+for (const well of document.querySelectorAll(".preview-well")) {
+  well.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openDialog(well.dataset.open);
+    }
+  });
 }
 
 dialog.addEventListener("close", () => {
